@@ -357,20 +357,104 @@
         }
 
         /* Responsive Design */
-        @media (max-width: 768px) {
-            header {
-                padding: 15px 5%;
-            }
-            nav {
-                display: none;
-            }
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            section {
-                padding: 70px 5% 40px 5%;
-            }
-        }
+        /* Hamburger button (desktop-এ লুকানো) */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 1.3rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 4%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .logo-img { width: 40px; height: 40px; }
+    .logo-text { font-size: 1rem; }
+
+    .menu-toggle { display: block; order: 3; }
+    .header-right { order: 2; margin-left: auto; gap: 10px; }
+
+    .thm-link { width: 36px; height: 36px; }
+    .thm-icon { width: 20px; height: 20px; }
+    .contact-btn { padding: 6px 12px; font-size: 0.75rem; }
+
+    /* Dropdown nav */
+    nav {
+        display: none;
+        order: 4;
+        width: 100%;
+        background: rgba(5, 8, 17, 0.97);
+        border-top: 1px solid var(--border-color);
+        padding: 10px 0;
+    }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 0; }
+    nav ul li a {
+        display: block;
+        padding: 12px 10px;
+        font-size: 0.95rem;
+    }
+
+    /* Hero */
+    .hero { padding: 110px 16px 40px; }
+    .hero h3 { font-size: 0.8rem; letter-spacing: 1px; }
+    .hero h1 { font-size: 2.1rem; letter-spacing: 0; }
+    .hero p.subtitle { font-size: 1rem; }
+    .hero .skills-tags {
+        font-size: 0.75rem;
+        line-height: 1.8;
+        padding: 8px 14px;
+        border-radius: 14px;
+    }
+
+    /* Sections */
+    section { padding: 70px 5% 40px 5%; }
+    section h2 { font-size: 1.3rem; margin-bottom: 25px; }
+
+    .skill-card, .project-card, .about-content { padding: 20px; }
+    .about-content p { font-size: 0.95rem; line-height: 1.7; }
+
+    .skills-grid, .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    /* বাটন: পুরো প্রস্থ, নিচে নিচে */
+    .project-card .btn {
+        display: block;
+        text-align: center;
+        width: 100%;
+        margin-top: 10px;
+        font-size: 0.8rem;
+        padding: 11px 12px;
+    }
+
+    /* Certification লেখা */
+    #CERTIFICATIONS .skill-card p { font-size: 0.85rem; line-height: 1.5; }
+
+    /* Contact */
+    #contact .about-content p { word-break: break-word; }
+
+    /* hover উড়ে যাওয়া ফোনে বন্ধ */
+    .skill-card:hover, .project-card:hover, .about-content:hover {
+        transform: none;
+    }
+}
+
+/* খুব ছোট ফোন */
+@media (max-width: 400px) {
+    .hero h1 { font-size: 1.7rem; }
+    .logo-text { display: none; }
+}
 
         /* Keyframe Animations */
         @keyframes fadeInDown {
@@ -465,7 +549,26 @@
             height: 26px;
             object-fit: contain;
         }
-    </style>
+        .thm-icon {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+    }
+
+    /* ===== মোবাইল CSS (ধাপ ২) ===== */
+    .menu-toggle { ... }
+    @media (max-width: 768px) { ... }
+    @media (max-width: 400px) { ... }
+
+    /* ===== Contact list ===== */
+    .contact-list { margin-top: 15px; font-family: 'Fira Code', monospace; font-size: 0.95rem; }
+    .contact-list p { margin-bottom: 8px; word-break: break-word; }
+    @media (max-width: 768px) { .contact-list { font-size: 0.8rem; } }
+
+    /* ===== ছোট উন্নতি ===== */
+    section { scroll-margin-top: 70px; }
+    @media (max-width: 768px) { body { background-attachment: scroll; } }
+</style>
 </head>
 <body>
 
@@ -475,8 +578,9 @@
             <img src="profile_01.jpg" alt="Mohammed Moaz" class="logo-img">
             <span class="logo-text">moaz</span>
         </div>
-        <nav>
-            <ul>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+<nav id="mainNav">
+    <ul>
                 <li><a href="#about">// ABOUT</a></li>
                 <li><a href="#skills">// SKILLS</a></li>
                 <li><a href="#projects">// PROJECTS</a></li>
@@ -690,13 +794,13 @@
     <section id="contact">
         <h2>// GET IN TOUCH</h2>
         <div class="about-content" style="text-align: center;">
-            <p>Feel free to reach out for collaboration, security assessments, or professional opportunities!</p>
-            <p style="margin-top: 15px; font-family: 'Fira Code', monospace; font-size: 0.95rem;">
-                <strong>Email:</strong> m0hammedm0az.mail@gmail.com | 
-                <strong>Phone:</strong> 01889814527 | 
-                <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/m0hammedm0az" target="_blank" style="color: var(--accent);">linkedin.com/in/m0hammedm0az</a>
-            </p>
-        </div>
+    <p>Feel free to reach out for collaboration, security assessments, or professional opportunities!</p>
+    <div class="contact-list">
+        <p><strong>Email:</strong> m0hammedm0az.mail@gmail.com</p>
+        <p><strong>Phone:</strong> 01889814527</p>
+        <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/m0hammedm0az" target="_blank" style="color: var(--accent);">linkedin.com/in/m0hammedm0az</a></p>
+    </div>
+</div>
     </section>
 
     <!-- Footer -->
@@ -759,5 +863,16 @@
         setInterval(glitchBurst, 5000);
     })();
     </script>
+    <script>
+    var toggle = document.getElementById('menuToggle');
+    var nav = document.getElementById('mainNav');
+    toggle.addEventListener('click', function () {
+        nav.classList.toggle('open');
+    });
+    // লিংকে ক্লিক করলে মেনু বন্ধ
+    nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { nav.classList.remove('open'); });
+    });
+</script>
 </body>
 </html>
