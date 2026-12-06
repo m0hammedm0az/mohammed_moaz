@@ -562,7 +562,14 @@
     .hero h1 { font-size: 1.7rem; }
     .logo-text { display: none; }
 }
-    
+    html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+.hero h1 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
     </style>
 </head>
 <body>
@@ -825,7 +832,7 @@
         function decrypt() {
             if (running || reduce) return;
             running = true;
-            el.style.minWidth = el.offsetWidth + 'px';
+            if (window.innerWidth > 768) { el.style.minWidth = el.offsetWidth + 'px'; }
             var frame = 0;
 
             function tick() {
